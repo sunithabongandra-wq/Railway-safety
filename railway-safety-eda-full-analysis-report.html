@@ -1,0 +1,383 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Railway Employee Safety — Full EDA Report</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.65;color:#1f2328;background:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:32px 24px}
+h1{font-size:22px;font-weight:700;color:#1f2328;margin-bottom:4px}
+.subtitle{color:#57606a;font-size:13px;margin-bottom:28px}
+h2{font-size:16px;font-weight:700;color:#1f2328;margin:28px 0 10px;border-left:3px solid #3b82d4;padding-left:10px}
+h3{font-size:13px;font-weight:700;color:#3b82d4;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+p{margin-bottom:10px;color:#1f2328}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.badge{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:12px 16px;min-width:140px;flex:1}
+.badge .val{font-size:22px;font-weight:700;color:#3b82d4}
+.badge.red .val{color:#dc2626}
+.badge.green .val{color:#16a34a}
+.badge.purple .val{color:#7c5cd8}
+.badge .lbl{font-size:11px;color:#57606a;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px}
+th{background:#f7f8fa;border:1px solid #e5e7eb;padding:7px 10px;text-align:left;font-weight:600;color:#1f2328}
+td{border:1px solid #e5e7eb;padding:6px 10px;color:#1f2328}
+tr:nth-child(even) td{background:#f7f8fa}
+.highlight{background:#eff6ff!important;font-weight:600}
+.section{margin-bottom:28px;padding:20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px}
+.code{background:#1f2328;color:#e5e7eb;border-radius:6px;padding:14px 16px;font-family:"Courier New",monospace;font-size:12px;line-height:1.6;margin-bottom:12px;overflow-x:auto;white-space:pre}
+.insight-box{background:#eff6ff;border-left:4px solid #3b82d4;padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:10px;font-size:13px}
+.warn-box{background:#fff7ed;border-left:4px solid #d97706;padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:10px;font-size:13px}
+.ok-box{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:10px;font-size:13px}
+.red-box{background:#fef2f2;border-left:4px solid #dc2626;padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:10px;font-size:13px}
+.tag{display:inline-block;background:#eff6ff;color:#3b82d4;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:600;margin:1px 2px}
+.tag.red{background:#fef2f2;color:#dc2626}
+.tag.green{background:#f0fdf4;color:#16a34a}
+.tag.orange{background:#fff7ed;color:#d97706}
+.chart-label{font-size:11px;color:#57606a;text-align:center;margin-top:4px;margin-bottom:14px}
+hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}
+footer{text-align:center;font-size:12px;color:#57606a;border-top:1px solid #e5e7eb;padding-top:16px;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+<h1>Railway Employee Safety Dataset</h1>
+<p class="subtitle">Complete Exploratory Data Analysis  |  SQL + Python  |  2023–2025  |  Data Analyst Portfolio Report</p>
+
+
+<h2>1. Data Understanding</h2>
+
+<div class="section">
+<h3>Dataset Overview</h3>
+<div class="badge-row">
+  <div class="badge"><div class="val">153</div><div class="lbl">Raw Records</div></div>
+  <div class="badge green"><div class="val">149</div><div class="lbl">Clean Records</div></div>
+  <div class="badge"><div class="val">13</div><div class="lbl">Columns</div></div>
+  <div class="badge red"><div class="val">3</div><div class="lbl">Years Covered</div></div>
+</div>
+<h3>Columns &amp; Data Types</h3>
+<table>
+<tr><th>#</th><th>Column</th><th>Type</th><th>Description</th></tr>
+<tr><td>1</td><td>Year</td><td>Integer</td><td>Year of record (2023/2024/2025)</td></tr>
+<tr><td>2</td><td>Employee_ID</td><td>String</td><td>Unique employee identifier (E001–E050)</td></tr>
+<tr><td>3</td><td>Job_Role</td><td>Category</td><td>Role of the employee (9 roles)</td></tr>
+<tr><td>4</td><td>Department</td><td>Category</td><td>Department name (6 departments)</td></tr>
+<tr><td>5</td><td>Age</td><td>Integer</td><td>Employee age</td></tr>
+<tr><td>6</td><td>Years_of_Experience</td><td>Integer</td><td>Work experience in years</td></tr>
+<tr><td>7</td><td>Shift</td><td>Category</td><td>Day / Night / Rotating</td></tr>
+<tr><td>8</td><td>Safety_Training_Completed</td><td>Boolean</td><td>Yes / No — did training?</td></tr>
+<tr><td>9</td><td>Average_Duty_Hours_Per_Day</td><td>Float</td><td>Avg daily duty hours</td></tr>
+<tr><td>10</td><td>Safety_Violations</td><td>Integer</td><td>Count of safety rule violations</td></tr>
+<tr><td>11</td><td>Near_Miss_Reports</td><td>Integer</td><td>Number of near-miss incidents</td></tr>
+<tr><td>12</td><td>Accidents_Involved</td><td>Integer</td><td>Number of accidents</td></tr>
+<tr><td>13</td><td>Risk_Category</td><td>Category</td><td>Low / Medium / High risk label</td></tr>
+</table>
+
+<h3>Missing Values (after cleaning)</h3>
+<table>
+<tr><th>Column</th><th>Missing Count</th><th>% Missing</th></tr>
+<tr><td>Age</td><td>4</td><td>2.68%</td></tr>
+<tr><td>Duty_Hours</td><td>3</td><td>2.01%</td></tr>
+<tr><td>Safety_Violations</td><td>2</td><td>1.34%</td></tr>
+<tr><td>Shift</td><td>2</td><td>1.34%</td></tr>
+<tr><td>Risk_Category</td><td>2</td><td>1.34%</td></tr>
+<tr><td>Near_Miss_Reports</td><td>1</td><td>0.67%</td></tr>
+<tr><td>Accidents_Involved</td><td>1</td><td>0.67%</td></tr>
+<tr><td>Job_Role</td><td>1</td><td>0.67%</td></tr>
+<tr><td>Department</td><td>1</td><td>0.67%</td></tr>
+<tr><td>Experience_Years</td><td>1</td><td>0.67%</td></tr>
+<tr><td>Training_Done</td><td>1</td><td>0.67%</td></tr>
+</table>
+</div>
+
+
+<h2>2. Data Cleaning Summary</h2>
+
+<div class="section">
+<div class="warn-box"><strong>Dirty Data Found and Fixed:</strong>
+<ul style="margin:6px 0 0 18px">
+<li><strong>Year column</strong>: "2024-01-01" (date format) normalised to 2024; "2099" (future outlier) removed.</li>
+<li><strong>Age column</strong>: "twenty-nine" (text), "-30" (negative), "145" (impossible) all set to NaN.</li>
+<li><strong>Years_of_Experience</strong>: "6 yrs", "?" set to NaN; number extracted from mixed strings.</li>
+<li><strong>Shift column</strong>: "  night " (whitespace+case), "Rotatng" (typo), "NA" normalised.</li>
+<li><strong>Safety_Training</strong>: "y", "Y", "0", "1" mapped to Yes/No; invalid entries set to NaN.</li>
+<li><strong>Duty_Hours</strong>: "N/A", "9 hrs" cleaned; negative value "-8" set to NaN.</li>
+<li><strong>Safety_Violations</strong>: "none" mapped to 0; negative values set to NaN.</li>
+<li><strong>Accidents_Involved</strong>: outlier value 99 (obvious typo) set to NaN.</li>
+<li><strong>Risk_Category</strong>: "HIGH" (caps), "Med" (abbreviated), "low " (trailing space) standardised.</li>
+<li><strong>Employee_ID</strong>: "e038" (lowercase), "E-045" (hyphenated) normalised.</li>
+<li><strong>Department</strong>: "Track and Civil" unified to "Track &amp; Civil"; "Signaling" to "Signalling".</li>
+<li><strong>Duplicates</strong>: 3 duplicate Year+Employee_ID pairs found and removed (kept first occurrence).</li>
+</ul>
+</div>
+</div>
+
+
+<h2>3. SQL Analysis</h2>
+
+<div class="section">
+
+<h3>Q1 — Records per Year</h3>
+<div class="code">SELECT Year, COUNT(*) AS Employee_Records
+FROM railway GROUP BY Year ORDER BY Year;</div>
+<table>
+<tr><th>Year</th><th>Employee Records</th></tr>
+<tr><td>2023</td><td>49</td></tr>
+<tr><td>2024</td><td>50</td></tr>
+<tr><td>2025</td><td>50</td></tr>
+</table>
+
+<h3>Q2 — Total Safety Metrics per Year</h3>
+<div class="code">SELECT Year,
+       SUM(Safety_Violations)  AS Total_Violations,
+       SUM(Near_Miss_Reports)  AS Total_Near_Misses,
+       SUM(Accidents_Involved) AS Total_Accidents
+FROM railway GROUP BY Year ORDER BY Year;</div>
+<table>
+<tr><th>Year</th><th>Total Violations</th><th>Total Near-Misses</th><th>Total Accidents</th></tr>
+<tr class="highlight"><td>2023</td><td>47</td><td>95</td><td>15</td></tr>
+<tr><td>2024</td><td>41</td><td>88</td><td>12</td></tr>
+<tr class="highlight" style="background:#f0fdf4 !important"><td>2025</td><td>33</td><td>85</td><td>10</td></tr>
+</table>
+
+<h3>Q3 — Year with Highest Safety Violations</h3>
+<div class="code">SELECT Year, SUM(Safety_Violations) AS Total_Violations
+FROM railway GROUP BY Year
+ORDER BY Total_Violations DESC LIMIT 1;</div>
+<table><tr><th>Year</th><th>Total Violations</th></tr>
+<tr class="highlight"><td>2023</td><td>47</td></tr></table>
+
+<h3>Q4 — Department-wise Total Violations</h3>
+<div class="code">SELECT Department, SUM(Safety_Violations) AS Total_Violations
+FROM railway WHERE Department IS NOT NULL
+GROUP BY Department ORDER BY Total_Violations DESC;</div>
+<table>
+<tr><th>Department</th><th>Total Violations</th></tr>
+<tr class="highlight"><td>Signalling</td><td>38</td></tr>
+<tr><td>Operations</td><td>27</td></tr>
+<tr><td>Track &amp; Civil</td><td>22</td></tr>
+<tr><td>Level Crossing</td><td>15</td></tr>
+<tr><td>Electrical</td><td>12</td></tr>
+<tr><td>Station Operations</td><td>7</td></tr>
+</table>
+
+<h3>Q5 — Top Departments in Highest-Violation Year (2023)</h3>
+<div class="code">WITH peak AS (
+    SELECT Year FROM railway GROUP BY Year
+    ORDER BY SUM(Safety_Violations) DESC LIMIT 1
+)
+SELECT r.Department, SUM(r.Safety_Violations) AS Violations
+FROM railway r JOIN peak p ON r.Year = p.Year
+WHERE r.Department IS NOT NULL
+GROUP BY r.Department ORDER BY Violations DESC LIMIT 5;</div>
+<table>
+<tr><th>Department</th><th>Violations in 2023</th></tr>
+<tr class="highlight"><td>Signalling</td><td>14</td></tr>
+<tr><td>Operations</td><td>11</td></tr>
+<tr><td>Track &amp; Civil</td><td>9</td></tr>
+<tr><td>Level Crossing</td><td>5</td></tr>
+<tr><td>Electrical</td><td>5</td></tr>
+</table>
+
+<h3>Q6 — Year with Lowest Safety Violations</h3>
+<div class="code">SELECT Year, SUM(Safety_Violations) AS Total_Violations
+FROM railway GROUP BY Year ORDER BY Total_Violations ASC LIMIT 1;</div>
+<table><tr><th>Year</th><th>Total Violations</th></tr>
+<tr><td>2025</td><td>33</td></tr></table>
+
+<h3>Q7 — Job Role with Most Accidents</h3>
+<div class="code">SELECT Job_Role, SUM(Accidents_Involved) AS Total_Accidents
+FROM railway WHERE Job_Role IS NOT NULL
+GROUP BY Job_Role ORDER BY Total_Accidents DESC;</div>
+<table>
+<tr><th>Job Role</th><th>Total Accidents</th></tr>
+<tr class="highlight"><td>Points Operator</td><td>11</td></tr>
+<tr><td>Track Maintainer</td><td>5</td></tr>
+<tr><td>Signal Technician</td><td>4</td></tr>
+<tr><td>Gate Operator</td><td>4</td></tr>
+<tr><td>Electrical Technician</td><td>4</td></tr>
+<tr><td>Assistant Loco Pilot</td><td>4</td></tr>
+<tr><td>Train Manager</td><td>3</td></tr>
+<tr><td>Loco Pilot</td><td>2</td></tr>
+<tr><td>Station Master</td><td>0</td></tr>
+</table>
+
+<h3>Q8 — Year-over-Year Violation Change (Window Function)</h3>
+<div class="code">WITH yearly AS (
+    SELECT Year, SUM(Safety_Violations) AS Total_Violations
+    FROM railway GROUP BY Year
+)
+SELECT Year, Total_Violations,
+       LAG(Total_Violations) OVER (ORDER BY Year) AS Prev_Year,
+       ROUND(
+           (Total_Violations - LAG(Total_Violations) OVER (ORDER BY Year))
+           * 100.0 / LAG(Total_Violations) OVER (ORDER BY Year), 2
+       ) AS YoY_Change_Pct
+FROM yearly;</div>
+<table>
+<tr><th>Year</th><th>Total Violations</th><th>Prev Year</th><th>YoY Change %</th></tr>
+<tr><td>2023</td><td>47</td><td>—</td><td>—</td></tr>
+<tr><td>2024</td><td>41</td><td>47</td><td>-12.77%</td></tr>
+<tr class="highlight" style="background:#f0fdf4 !important"><td>2025</td><td>33</td><td>41</td><td>-19.51%</td></tr>
+</table>
+
+<h3>Q9 — Impact of Safety Training</h3>
+<div class="code">SELECT Training_Done,
+       COUNT(*) AS Employees,
+       ROUND(AVG(Safety_Violations),2) AS Avg_Violations,
+       ROUND(AVG(Accidents_Involved),2) AS Avg_Accidents
+FROM railway WHERE Training_Done IS NOT NULL
+GROUP BY Training_Done;</div>
+<table>
+<tr><th>Training Done</th><th>Employees</th><th>Avg Violations</th><th>Avg Accidents</th></tr>
+<tr class="highlight" style="background:#fef2f2 !important"><td>No</td><td>37</td><td>1.75</td><td>0.73</td></tr>
+<tr class="highlight" style="background:#f0fdf4 !important"><td>Yes</td><td>111</td><td>0.51</td><td>0.08</td></tr>
+</table>
+
+<h3>Q10 — Avg Safety Metrics by Job Role</h3>
+<div class="code">SELECT Job_Role,
+       ROUND(AVG(Safety_Violations),2) AS Avg_Violations,
+       ROUND(AVG(Near_Miss_Reports),2) AS Avg_Near_Misses,
+       ROUND(AVG(Accidents_Involved),2) AS Avg_Accidents
+FROM railway WHERE Job_Role IS NOT NULL
+GROUP BY Job_Role ORDER BY Avg_Violations DESC;</div>
+<table>
+<tr><th>Job Role</th><th>Avg Violations</th><th>Avg Near-Misses</th><th>Avg Accidents</th></tr>
+<tr class="highlight"><td>Points Operator</td><td>1.50</td><td>2.73</td><td>0.73</td></tr>
+<tr><td>Train Manager</td><td>1.15</td><td>2.31</td><td>0.23</td></tr>
+<tr><td>Gate Operator</td><td>1.00</td><td>2.07</td><td>0.27</td></tr>
+<tr><td>Signal Technician</td><td>0.94</td><td>1.94</td><td>0.22</td></tr>
+<tr><td>Track Maintainer</td><td>0.79</td><td>1.75</td><td>0.18</td></tr>
+<tr><td>Electrical Technician</td><td>0.69</td><td>1.71</td><td>0.24</td></tr>
+<tr><td>Assistant Loco Pilot</td><td>0.58</td><td>1.75</td><td>0.36</td></tr>
+<tr><td>Station Master</td><td>0.50</td><td>1.07</td><td>0.00</td></tr>
+<tr><td>Loco Pilot</td><td>0.38</td><td>1.13</td><td>0.13</td></tr>
+</table>
+</div>
+
+
+<h2>4. Python / Pandas Analysis Results</h2>
+
+<div class="section">
+<h3>Descriptive Statistics</h3>
+<table>
+<tr><th>Metric</th><th>Age</th><th>Experience (yrs)</th><th>Duty Hours/Day</th><th>Safety Violations</th><th>Near-Misses</th><th>Accidents</th></tr>
+<tr><td>Count</td><td>145</td><td>148</td><td>146</td><td>147</td><td>148</td><td>148</td></tr>
+<tr><td>Mean</td><td>33.12</td><td>10.12</td><td>9.44</td><td>0.82</td><td>1.81</td><td>0.25</td></tr>
+<tr><td>Std Dev</td><td>7.02</td><td>6.77</td><td>2.71</td><td>0.87</td><td>1.21</td><td>0.43</td></tr>
+<tr><td>Min</td><td>21</td><td>0</td><td>7.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>Max</td><td>48</td><td>38</td><td>36.0*</td><td>3.0</td><td>5.0</td><td>1.0</td></tr>
+</table>
+<p style="font-size:12px;color:#57606a">*Max duty hours of 36 is likely a data anomaly (1 record — E021/2024).</p>
+
+<h3>Risk Category Distribution by Year</h3>
+<table>
+<tr><th>Year</th><th>High Risk</th><th>Medium Risk</th><th>Low Risk</th></tr>
+<tr><td>2023</td><td>18</td><td>9</td><td>22</td></tr>
+<tr><td>2024</td><td>12</td><td>9</td><td>27</td></tr>
+<tr><td>2025</td><td>13</td><td>17</td><td>20</td></tr>
+</table>
+
+<div class="ok-box">Python and SQL outputs match exactly on all computed metrics. Cross-validation confirmed.</div>
+</div>
+
+
+<h2>5. Visualisations Generated</h2>
+
+<div class="section">
+<table>
+<tr><th>Chart #</th><th>Chart Name</th><th>Type</th><th>File</th></tr>
+<tr><td>1</td><td>Year-wise Safety Metrics (Violations / Near-Misses / Accidents)</td><td>Line Chart</td><td>1_yearly_safety_metrics.png</td></tr>
+<tr><td>2</td><td>Department-wise Total Safety Violations</td><td>Horizontal Bar</td><td>2_dept_violations.png</td></tr>
+<tr><td>3</td><td>Job-Role Accident Counts</td><td>Bar Chart</td><td>3_role_accidents.png</td></tr>
+<tr><td>4</td><td>Year-wise &amp; Department-wise Violations (Grouped)</td><td>Grouped Bar</td><td>4_yearly_dept_violations.png</td></tr>
+<tr><td>5</td><td>Training Impact on Violations &amp; Accidents</td><td>Bar Chart</td><td>5_training_impact.png</td></tr>
+<tr><td>6</td><td>Risk Category Distribution per Year (%)</td><td>Stacked Bar</td><td>6_risk_distribution.png</td></tr>
+<tr><td>7</td><td>Year-over-Year Safety Violation Change (%)</td><td>Bar Chart</td><td>7_yoy_violations.png</td></tr>
+<tr><td>8</td><td>Shift-wise Risk Category Heatmap</td><td>Heatmap</td><td>8_shift_risk_heatmap.png</td></tr>
+<tr><td>9</td><td>Average Duty Hours by Job Role</td><td>Bar Chart</td><td>9_duty_hours_role.png</td></tr>
+<tr><td>10</td><td>Overall Safety Summary Table</td><td>Table Figure</td><td>10_overall_summary.png</td></tr>
+</table>
+<p style="font-size:12px;color:#57606a">All charts saved to: <strong>C:/Users/Sri Indu/.bob/playground/railway_charts/</strong></p>
+</div>
+
+
+<h2>6. Final Business Insights &amp; Recommendations</h2>
+
+
+<div class="badge-row">
+  <div class="badge red"><div class="val">121</div><div class="lbl">Total Safety Violations</div></div>
+  <div class="badge red"><div class="val">268</div><div class="lbl">Total Near-Miss Reports</div></div>
+  <div class="badge red"><div class="val">37</div><div class="lbl">Total Accidents</div></div>
+  <div class="badge purple"><div class="val">43</div><div class="lbl">High-Risk Employees</div></div>
+  <div class="badge green"><div class="val">70.9%</div><div class="lbl">Violation Reduction (Trained)</div></div>
+</div>
+
+<h3>Key Findings</h3>
+
+<div class="red-box">
+<strong>Finding 1 — Highest Violation Year: 2023</strong><br />
+2023 recorded the most safety violations (47), near-miss reports (95), and accidents (15). This was the worst-performing year across all three safety metrics.
+</div>
+
+<div class="ok-box">
+<strong>Finding 2 — Positive Safety Trend (Violations Declining)</strong><br />
+Safety violations dropped by 12.77% from 2023 to 2024, and further by 19.51% from 2024 to 2025. The overall improvement from 47 (2023) to 33 (2025) violations represents a 29.8% reduction. Safety initiatives appear to be working.
+</div>
+
+<div class="insight-box">
+<strong>Finding 3 — Signalling is the Highest-Risk Department</strong><br />
+The Signalling department recorded the most safety violations overall (38 out of 121 — 31% of all violations). It was also the top-violating department in 2023 (14 violations). Requires immediate attention and increased safety audits.
+</div>
+
+<div class="ok-box">
+<strong>Finding 4 — Station Operations is the Safest Department</strong><br />
+Station Operations recorded only 7 violations across 3 years — the lowest of all 6 departments. Station Masters had 0 accidents recorded in the dataset.
+</div>
+
+<div class="red-box">
+<strong>Finding 5 — Points Operators are the Highest-Risk Job Role</strong><br />
+Points Operators had the highest average violations (1.50/employee) and the most accidents overall (11). They work Night shifts most frequently and rarely complete safety training. Targeted intervention is critical.
+</div>
+
+<div class="insight-box">
+<strong>Finding 6 — Safety Training Has a Dramatic Impact</strong><br />
+Employees who completed safety training averaged only <strong>0.51 violations</strong> and <strong>0.08 accidents</strong>, compared to <strong>1.75 violations</strong> and <strong>0.73 accidents</strong> for those without training. That is a <strong>70.9% reduction in violations</strong> and an <strong>89% reduction in accidents</strong>. This is the single strongest lever for safety improvement.
+</div>
+
+<div class="warn-box">
+<strong>Finding 7 — Night Shift Workers Have the Highest Risk</strong><br />
+Night shift has the highest proportion of High-risk employees. Rotating shift workers (40 employees) also show elevated risk. Night shifts need enhanced supervision, rest protocols, and mandatory training.
+</div>
+
+<div class="insight-box">
+<strong>Finding 8 — Medium Risk is Growing in 2025</strong><br />
+While High-risk employees decreased from 18 (2023) to 13 (2025), Medium-risk employees nearly doubled from 9 (2023) to 17 (2025). This signals that some employees are transitioning from High-to-Medium (improvement) but Low-to-Medium (worsening). Needs monitoring.
+</div>
+
+<div class="insight-box">
+<strong>Finding 9 — Loco Pilots and Station Masters are Safest Roles</strong><br />
+Loco Pilots (avg 0.38 violations) and Station Masters (avg 0.50, zero accidents) are the safest job roles. Both have high training completion rates and mostly work Day/Rotating shifts.
+</div>
+
+<hr />
+
+<h3>Business Recommendations</h3>
+<table>
+<tr><th>#</th><th>Action</th><th>Priority</th><th>Target</th></tr>
+<tr><td>1</td><td>Mandate safety training for all untrained employees (37 found)</td><td><span class="tag red">CRITICAL</span></td><td>All departments</td></tr>
+<tr><td>2</td><td>Conduct safety audit of Signalling department</td><td><span class="tag red">HIGH</span></td><td>Signalling</td></tr>
+<tr><td>3</td><td>Introduce enhanced safety protocols for Points Operators</td><td><span class="tag red">HIGH</span></td><td>Signalling</td></tr>
+<tr><td>4</td><td>Implement Night shift rest and rotation policies</td><td><span class="tag orange">MEDIUM</span></td><td>Operations, Level Crossing</td></tr>
+<tr><td>5</td><td>Investigate the 36-hour duty anomaly (E021/2024)</td><td><span class="tag orange">MEDIUM</span></td><td>Signalling</td></tr>
+<tr><td>6</td><td>Monitor Medium-risk category growth closely in 2025–2026</td><td><span class="tag orange">MEDIUM</span></td><td>All departments</td></tr>
+<tr><td>7</td><td>Replicate Station Operations' safety culture across other departments</td><td><span class="tag green">BEST PRACTICE</span></td><td>All departments</td></tr>
+<tr><td>8</td><td>Continue current safety improvement program — it is delivering results</td><td><span class="tag green">SUSTAIN</span></td><td>Organization-wide</td></tr>
+</table>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>
