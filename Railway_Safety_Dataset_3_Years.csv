@@ -1,0 +1,151 @@
+Year,Employee_ID,Job_Role,Department,Age,Years_of_Experience,Shift,Safety_Training_Completed,Average_Duty_Hours_Per_Day,Safety_Violations,Near_Miss_Reports,Accidents_Involved,Risk_Category
+2023,E001,Track Maintainer,Track & Civil,22,0,Day,No,7,3,4,1,High
+2024,E001,Track Maintainer,Track & Civil,23,1,Day,Yes,7,0,0,0,Low
+2025,E001,Track Maintainer,Track & Civil,24,2,Day,Yes,7,0,1,0,Low
+2023,E002,Signal Technician,Signalling,29,6,Rotating,Yes,9,0,1,0,Low
+2024,E002,Signal Technician,Signalling,30,7,Night,Yes,9,1,2,0,Low
+2025,E002,Signal Technician,Signalling,31,8,Night,Yes,9,1,2,0,Medium
+2023,E003,Loco Pilot,Operations,40,15,Rotating,Yes,8,1,1,0,Low
+2024,E003,Loco Pilot,Operations,41,16,Rotating,Yes,9,0,1,0,Low
+2025,E003,Loco Pilot,Operations,42,17,Rotating,Yes,10,0,1,0,Medium
+2023,E004,Station Master,Station Operations,34,10,Day,Yes,9,2,3,0,Medium
+2024,E004,Station Master,Station Operations,35,11,Day,Yes,9,1,1,0,Low
+2025,E004,Station Master,Station Operations,36,12,Day,Yes,8,0,0,0,Low
+2023,E005,Points Operator,Signalling,26,3,Night,No,10,2,4,1,High
+2024,E005,Points Operator,Signalling,27,4,Night,No,11,2,3,0,High
+2025,E005,Points Operator,Signalling,28,5,Night,No,11,2,3,1,High
+2023,E006,Track Maintainer,Track & Civil,37,13,Rotating,Yes,7,0,0,0,Low
+2024,E006,Track Maintainer,Track & Civil,38,14,Rotating,Yes,7,0,1,0,Low
+2025,E006,Track Maintainer,Track & Civil,39,15,Day,Yes,7,1,2,0,Medium
+2023,E007,Assistant Loco Pilot,Operations,24,2,Rotating,Yes,9,1,2,0,Low
+2024,E007,Assistant Loco Pilot,Operations,25,3,Rotating,Yes,9,0,1,0,Low
+2025,E007,Assistant Loco Pilot,Operations,26,4,Rotating,Yes,9,0,1,0,Low
+2023,E008,Train Manager,Operations,31,8,Night,Yes,10,1,2,0,Medium
+2024,E008,Train Manager,Operations,32,9,Night,Yes,10,0,1,0,Medium
+2025,E008,Train Manager,Operations,33,10,Night,Yes,10,1,2,0,Medium
+2023,E009,Electrical Technician,Electrical,27,4,Night,Yes,8,0,1,0,Low
+2024,E009,Electrical Technician,Electrical,28,5,Night,Yes,9,1,1,0,Low
+2025,E009,Electrical Technician,Electrical,29,6,Day,Yes,8,0,1,0,Low
+2023,E010,Gate Operator,Level Crossing,43,18,Night,No,12,1,2,0,High
+2024,E010,Gate Operator,Level Crossing,44,19,Night,No,12,2,3,1,High
+2025,E010,Gate Operator,Level Crossing,45,20,Night,No,12,2,4,1,High
+2023,E011,Signal Technician,Signalling,32,9,Day,Yes,8,0,1,0,Low
+2024,E011,Signal Technician,Signalling,33,10,Day,Yes,8,0,1,0,Low
+2025,E011,Signal Technician,Signalling,34,11,Day,Yes,8,0,1,0,Low
+2023,E012,Track Maintainer,Track & Civil,20,0,Night,No,10,3,4,1,High
+2024,E012,Track Maintainer,Track & Civil,21,0,Night,No,11,1,3,1,High
+2025,E012,Track Maintainer,Track & Civil,22,1,Night,No,11,1,2,0,High
+2023,E013,Station Master,Station Operations,39,16,Rotating,Yes,9,0,1,0,Low
+2024,E013,Station Master,Station Operations,40,17,Rotating,Yes,9,0,1,0,Low
+2025,E013,Station Master,Station Operations,41,18,Rotating,Yes,9,0,1,0,Medium
+2023,E014,Loco Pilot,Operations,36,12,Day,Yes,9,0,1,0,Low
+2024,E014,Loco Pilot,Operations,37,13,Day,Yes,9,1,1,0,Low
+2025,E014,Loco Pilot,Operations,38,14,Day,Yes,8,0,0,0,Low
+2023,E015,Points Operator,Signalling,28,5,Night,Yes,9,0,0,0,Low
+2024,E015,Points Operator,Signalling,29,6,Night,Yes,10,1,2,1,Medium
+2025,E015,Points Operator,Signalling,30,7,Night,Yes,10,1,2,0,Medium
+2023,E016,Electrical Technician,Electrical,25,2,Day,Yes,7,1,1,0,Low
+2024,E016,Electrical Technician,Electrical,26,3,Day,Yes,7,0,0,0,Low
+2025,E016,Electrical Technician,Electrical,27,4,Day,Yes,7,0,1,0,Low
+2023,E017,Train Manager,Operations,45,21,Day,Yes,10,1,2,0,Medium
+2024,E017,Train Manager,Operations,46,22,Rotating,Yes,10,1,1,0,Medium
+2025,E017,Train Manager,Operations,47,23,Rotating,Yes,11,1,3,1,High
+2023,E018,Gate Operator,Level Crossing,30,7,Day,Yes,9,0,1,0,Low
+2024,E018,Gate Operator,Level Crossing,31,8,Day,Yes,9,0,0,0,Low
+2025,E018,Gate Operator,Level Crossing,32,9,Day,Yes,8,0,1,0,Low
+2023,E019,Track Maintainer,Track & Civil,33,10,Night,Yes,10,0,0,0,Medium
+2024,E019,Track Maintainer,Track & Civil,34,11,Night,Yes,11,3,5,1,High
+2025,E019,Track Maintainer,Track & Civil,35,12,Night,Yes,10,1,2,0,Medium
+2023,E020,Assistant Loco Pilot,Operations,23,1,Night,No,12,1,3,1,High
+2024,E020,Assistant Loco Pilot,Operations,24,2,Rotating,No,12,1,3,1,High
+2025,E020,Assistant Loco Pilot,Operations,25,3,Rotating,No,12,2,3,1,High
+2023,E021,Signal Technician,Signalling,41,17,Day,No,8,2,3,1,High
+2024,E021,Signal Technician,Signalling,42,18,Day,No,7,2,3,1,High
+2025,E021,Signal Technician,Signalling,43,19,Day,Yes,7,0,1,0,Low
+2023,E022,Station Master,Station Operations,27,4,Night,Yes,9,0,0,0,Low
+2024,E022,Station Master,Station Operations,28,5,Night,Yes,8,0,0,0,Low
+2025,E022,Station Master,Station Operations,29,6,Night,Yes,9,1,2,0,Medium
+2023,E023,Electrical Technician,Electrical,35,11,Day,Yes,10,2,3,0,Medium
+2024,E023,Electrical Technician,Electrical,36,12,Day,Yes,9,0,1,0,Low
+2025,E023,Electrical Technician,Electrical,37,13,Rotating,Yes,10,1,2,0,Medium
+2023,E024,Track Maintainer,Track & Civil,29,6,Day,Yes,7,0,1,0,Low
+2024,E024,Track Maintainer,Track & Civil,30,7,Day,Yes,7,0,1,0,Low
+2025,E024,Track Maintainer,Track & Civil,31,8,Day,Yes,8,0,1,0,Low
+2023,E025,Points Operator,Signalling,44,19,Night,No,12,1,2,1,High
+2024,E025,Points Operator,Signalling,45,20,Night,No,12,2,4,1,High
+2025,E025,Points Operator,Signalling,46,21,Night,No,12,3,4,1,High
+2023,E026,Loco Pilot,Operations,32,9,Day,Yes,11,1,3,1,High
+2024,E026,Loco Pilot,Operations,33,10,Day,Yes,10,0,1,0,Medium
+2025,E026,Loco Pilot,Operations,34,11,Day,Yes,9,0,1,0,Low
+2023,E027,Gate Operator,Level Crossing,26,3,Night,Yes,11,2,4,0,High
+2024,E027,Gate Operator,Level Crossing,27,4,Day,Yes,10,0,1,0,Medium
+2025,E027,Gate Operator,Level Crossing,28,5,Night,Yes,10,1,2,0,Medium
+2023,E028,Train Manager,Operations,38,14,Rotating,Yes,9,1,2,0,Low
+2024,E028,Train Manager,Operations,39,15,Rotating,Yes,9,0,1,0,Low
+2025,E028,Train Manager,Operations,40,16,Rotating,Yes,8,0,1,0,Low
+2023,E029,Signal Technician,Signalling,21,0,Day,No,11,1,2,1,High
+2024,E029,Signal Technician,Signalling,22,1,Day,No,11,3,5,0,High
+2025,E029,Signal Technician,Signalling,23,2,Day,No,11,1,3,0,High
+2023,E030,Track Maintainer,Track & Civil,42,18,Day,Yes,9,0,1,0,Low
+2024,E030,Track Maintainer,Track & Civil,43,19,Night,Yes,9,0,1,0,Low
+2025,E030,Track Maintainer,Track & Civil,44,20,Night,Yes,9,1,2,0,Medium
+2023,E031,Assistant Loco Pilot,Operations,28,5,Rotating,Yes,7,0,1,0,Low
+2024,E031,Assistant Loco Pilot,Operations,29,6,Rotating,Yes,7,0,1,0,Low
+2025,E031,Assistant Loco Pilot,Operations,30,7,Rotating,Yes,8,0,1,0,Low
+2023,E032,Electrical Technician,Electrical,31,8,Rotating,Yes,11,1,2,0,Medium
+2024,E032,Electrical Technician,Electrical,32,9,Day,Yes,11,1,3,1,High
+2025,E032,Electrical Technician,Electrical,33,10,Day,Yes,10,1,2,0,Medium
+2023,E033,Station Master,Station Operations,46,23,Night,Yes,8,1,1,0,Low
+2024,E033,Station Master,Station Operations,47,24,Night,Yes,7,2,3,0,Medium
+2025,E033,Station Master,Station Operations,48,25,Night,Yes,7,0,1,0,Low
+2023,E034,Points Operator,Signalling,24,2,Day,No,12,2,4,1,High
+2024,E034,Points Operator,Signalling,25,3,Day,No,12,1,3,1,High
+2025,E034,Points Operator,Signalling,26,4,Day,No,12,2,3,1,High
+2023,E035,Loco Pilot,Operations,35,11,Rotating,No,8,1,2,1,High
+2024,E035,Loco Pilot,Operations,36,12,Rotating,Yes,9,0,1,0,Low
+2025,E035,Loco Pilot,Operations,37,13,Rotating,Yes,9,0,1,0,Low
+2023,E036,Gate Operator,Level Crossing,37,13,Night,Yes,8,0,1,1,Medium
+2024,E036,Gate Operator,Level Crossing,38,14,Night,Yes,9,2,3,0,Medium
+2025,E036,Gate Operator,Level Crossing,39,15,Night,Yes,10,1,2,0,Medium
+2023,E037,Track Maintainer,Track & Civil,25,3,Night,Yes,8,1,2,0,Low
+2024,E037,Track Maintainer,Track & Civil,26,4,Night,Yes,7,1,2,0,Low
+2025,E037,Track Maintainer,Track & Civil,27,5,Day,Yes,8,0,1,0,Low
+2023,E038,Signal Technician,Signalling,33,10,Rotating,Yes,10,1,1,0,Medium
+2024,E038,Signal Technician,Signalling,34,11,Rotating,Yes,10,2,3,1,High
+2025,E038,Signal Technician,Signalling,35,12,Night,Yes,11,1,3,0,Medium
+2023,E039,Train Manager,Operations,29,6,Day,No,12,2,4,0,High
+2024,E039,Train Manager,Operations,30,7,Day,No,12,2,4,0,High
+2025,E039,Train Manager,Operations,31,8,Rotating,No,12,2,3,1,High
+2023,E040,Electrical Technician,Electrical,40,16,Day,Yes,7,0,1,0,Low
+2024,E040,Electrical Technician,Electrical,41,17,Day,Yes,7,0,1,0,Low
+2025,E040,Electrical Technician,Electrical,42,18,Day,Yes,7,0,0,0,Low
+2023,E041,Assistant Loco Pilot,Operations,22,0,Rotating,No,10,1,2,1,High
+2024,E041,Assistant Loco Pilot,Operations,23,1,Night,Yes,9,0,1,0,Low
+2025,E041,Assistant Loco Pilot,Operations,24,2,Night,Yes,10,1,2,0,Medium
+2023,E042,Station Master,Station Operations,35,12,Rotating,Yes,8,0,0,0,Low
+2024,E042,Station Master,Station Operations,36,13,Rotating,Yes,8,0,0,0,Low
+2025,E042,Station Master,Station Operations,37,14,Day,Yes,8,0,1,0,Low
+2023,E043,Points Operator,Signalling,31,8,Night,No,8,3,4,1,High
+2024,E043,Points Operator,Signalling,32,9,Night,Yes,8,0,1,1,Medium
+2025,E043,Points Operator,Signalling,33,10,Night,Yes,9,1,2,0,Medium
+2023,E044,Track Maintainer,Track & Civil,27,4,Night,No,10,2,4,0,High
+2024,E044,Track Maintainer,Track & Civil,28,5,Rotating,No,10,2,3,0,High
+2025,E044,Track Maintainer,Track & Civil,29,6,Rotating,No,11,2,3,1,High
+2023,E045,Loco Pilot,Operations,43,20,Rotating,Yes,9,0,0,0,Low
+2024,E045,Loco Pilot,Operations,44,21,Rotating,Yes,9,1,1,0,Low
+2025,E045,Loco Pilot,Operations,45,22,Day,Yes,8,0,1,0,Low
+2023,E046,Gate Operator,Level Crossing,32,9,Day,No,9,2,4,1,High
+2024,E046,Gate Operator,Level Crossing,33,10,Night,No,9,1,3,0,Medium
+2025,E046,Gate Operator,Level Crossing,34,11,Night,Yes,10,1,2,0,Medium
+2023,E047,Signal Technician,Signalling,26,3,Day,Yes,9,2,2,0,Medium
+2024,E047,Signal Technician,Signalling,27,4,Day,Yes,8,0,0,0,Low
+2025,E047,Signal Technician,Signalling,28,5,Day,Yes,7,0,1,0,Low
+2023,E048,Train Manager,Operations,41,17,Rotating,Yes,10,0,1,0,Medium
+2024,E048,Train Manager,Operations,42,18,Rotating,Yes,10,2,2,0,Medium
+2025,E048,Train Manager,Operations,43,19,Rotating,Yes,11,1,3,1,High
+2023,E049,Electrical Technician,Electrical,23,1,Rotating,No,11,1,3,1,High
+2024,E049,Electrical Technician,Electrical,24,2,Rotating,No,12,2,4,1,High
+2025,E049,Electrical Technician,Electrical,25,3,Night,No,12,2,4,1,High
+2023,E050,Track Maintainer,Track & Civil,36,13,Day,Yes,7,0,2,0,Low
+2024,E050,Track Maintainer,Track & Civil,37,14,Day,Yes,7,0,0,0,Low
+2025,E050,Track Maintainer,Track & Civil,38,15,Day,Yes,8,0,1,0,Low
